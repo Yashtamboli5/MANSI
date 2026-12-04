@@ -1,0 +1,205 @@
+/* ==========================================
+   ENVELOPE WRAPPER
+   Responsive 2:3 Aspect Ratio
+========================================== */
+
+.envelope-wrapper {
+    position: relative;
+
+    width: min(
+        92vw,
+        560px,
+        calc((100vh - 190px) * 0.6667)
+    );
+
+    width: min(
+        92vw,
+        560px,
+        calc((100svh - 190px) * 0.6667)
+    );
+
+    aspect-ratio: 2 / 3;
+
+    transform-style: preserve-3d;
+
+    perspective: 1800px;
+
+    isolation: isolate;
+
+    flex-shrink: 0;
+}
+
+
+/* ==========================================
+   MAIN ENVELOPE
+========================================== */
+
+.envelope-base {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    z-index: 2;
+
+    display: block;
+}
+
+
+/* ==========================================
+   FLORAL INTERIOR
+========================================== */
+
+.inner-liner {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    z-index: 1;
+
+    opacity: 0;
+
+    display: block;
+}
+
+
+/* ==========================================
+   ENVELOPE FLAPS
+========================================== */
+
+.flap {
+    position: absolute;
+
+    top: 0;
+
+    width: 50%;
+    height: 100%;
+
+    transform-style: preserve-3d;
+
+    opacity: 0;
+
+    z-index: 3;
+
+    backface-visibility: hidden;
+
+    overflow: hidden;
+}
+
+.flap img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: fill;
+
+    display: block;
+}
+
+
+/* ==========================================
+   LEFT FLAP
+========================================== */
+
+.flap-left {
+    left: 0;
+
+    transform-origin: left center;
+}
+
+
+/* ==========================================
+   RIGHT FLAP
+========================================== */
+
+.flap-right {
+    right: 0;
+
+    transform-origin: right center;
+}
+
+
+/* ==========================================
+   GOLDEN SEAL
+========================================== */
+
+.seal-button {
+    position: absolute;
+
+    top: 49%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 29%;
+
+    aspect-ratio: 1 / 1;
+
+    border: none;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    z-index: 8;
+
+    padding: 0;
+
+    filter:
+        drop-shadow(0 7px 10px rgba(93, 58, 17, 0.25));
+
+    transition: filter 0.4s;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+.seal-button img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    display: block;
+}
+
+.seal-button:hover {
+    filter:
+        drop-shadow(0 10px 16px rgba(93, 58, 17, 0.4));
+}
+
+
+/* ==========================================
+   DISABLE SEAL AFTER OPENING
+========================================== */
+
+.envelope-wrapper.opened .seal-button {
+    pointer-events: none;
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .envelope-wrapper,
+    .envelope-wrapper *,
+    .envelope-wrapper *::before,
+    .envelope-wrapper *::after {
+
+        animation-duration: 0.01ms !important;
+
+        transition-duration: 0.01ms !important;
+    }
+
+}
+

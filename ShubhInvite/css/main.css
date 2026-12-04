@@ -1,0 +1,544 @@
+/* ==========================================
+   GLOBAL SETTINGS
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Cormorant Garamond', serif;
+    background: #f8eee8;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+}
+
+.invitation-container {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+}
+
+
+/* ==========================================
+   ENVELOPE SCREEN
+========================================== */
+
+.envelope-screen {
+    width: 100%;
+
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #fffaf5 0%,
+            #f8eee8 65%,
+            #eedbd1 100%
+        );
+}
+
+
+/* ==========================================
+   AMBIENT LIGHT
+========================================== */
+
+.ambient-light {
+    position: absolute;
+
+    width: 80vw;
+    height: 80vw;
+
+    max-width: 700px;
+    max-height: 700px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.35);
+
+    filter: blur(100px);
+
+    pointer-events: none;
+}
+
+
+/* ==========================================
+   ENVELOPE SCENE
+========================================== */
+
+.envelope-scene {
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    perspective: 1800px;
+
+    z-index: 2;
+}
+
+
+/* ==========================================
+   OPENING INSTRUCTION
+========================================== */
+
+.opening-instruction {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    margin-top: 28px;
+
+    z-index: 5;
+
+    transition: opacity 0.5s;
+}
+
+.opening-instruction p {
+    font-size: 12px;
+    letter-spacing: 4px;
+
+    color: #96776b;
+}
+
+.instruction-line {
+    width: 30px;
+    height: 1px;
+
+    background: #c5a27a;
+}
+
+
+/* ==========================================
+   INVITATION MESSAGE
+========================================== */
+
+.inside-message {
+    position: absolute;
+
+    left: 0;
+    right: 0;
+
+    bottom: 58px !important;
+
+    margin-left: auto;
+    margin-right: auto;
+
+    width: 96%;
+    max-width: 650px;
+
+    text-align: center;
+
+    opacity: 0;
+    visibility: hidden;
+
+    z-index: 99999 !important;
+
+    padding: 5px 20px;
+}
+
+
+/* ==========================================
+   SUBTITLE
+   A BEAUTIFUL BEGINNING
+========================================== */
+
+.inside-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 11px;
+
+    font-weight: 500;
+
+    letter-spacing: 3px;
+
+    color: #ad8175;
+
+    line-height: 1.5;
+
+    margin-top: 12px;
+
+    margin-bottom: 8px;
+
+    position: relative;
+
+    transform: translateY(10px);
+}
+
+
+/* ==========================================
+   MAIN HEADING - PLAYBALL
+========================================== */
+
+.inside-message h1 {
+    font-family: 'Playball', cursive;
+
+    font-size: clamp(30px, 4vw, 46px);
+
+    font-weight: 400;
+
+    color: #a65e68;
+
+    line-height: 1.2;
+
+    margin: 5px 0 8px;
+}
+
+
+/* ==========================================
+   SUPPORTING MESSAGE
+========================================== */
+
+.inside-message > p:last-child {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: clamp(14px, 1.6vw, 18px);
+
+    font-weight: 500;
+
+    letter-spacing: 0.5px;
+
+    color: #96766b;
+
+    line-height: 1.5;
+}
+
+
+/* ==========================================
+   FLORAL STAGE
+========================================== */
+
+.floral-stage {
+    z-index: 5 !important;
+
+    pointer-events: none;
+}
+
+
+/* ==========================================
+   WEDDING COUPLE IMAGE - WHEEL REVEAL
+========================================== */
+
+.envelope-wrapper {
+    position: relative;
+}
+
+.inside-frame-image {
+    position: absolute;
+
+    left: 5%;
+    top: 15%;
+
+    width: 90%;
+    height: 70%;
+
+    object-fit: contain;
+    object-position: center;
+
+    z-index: 2;
+
+    display: block;
+
+    opacity: 0;
+    visibility: hidden;
+
+    pointer-events: none;
+
+    mix-blend-mode: multiply;
+
+    transform: translateZ(0);
+
+    --wheel-angle: 0deg;
+
+    -webkit-mask-image: conic-gradient(
+        from -90deg,
+        #000 0deg var(--wheel-angle),
+        transparent var(--wheel-angle) 360deg
+    );
+
+    mask-image: conic-gradient(
+        from -90deg,
+        #000 0deg var(--wheel-angle),
+        transparent var(--wheel-angle) 360deg
+    );
+}
+
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (min-width: 601px) and (max-width: 1024px) {
+
+    .inside-message {
+        bottom: 65px !important;
+
+        width: 95%;
+
+        padding: 5px 20px;
+    }
+
+    .inside-message h1 {
+        font-size: 38px;
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .inside-message {
+        bottom: 58px !important;
+
+        width: 96%;
+
+        padding: 5px 18px;
+    }
+
+    .inside-subtitle {
+        font-size: 9px;
+
+        letter-spacing: 2px;
+
+        margin-top: 10px;
+
+        margin-bottom: 5px;
+
+        transform: translateY(7px);
+    }
+
+    .inside-message h1 {
+        font-size: clamp(28px, 8vw, 35px);
+
+        line-height: 1.2;
+
+        margin: 5px 0 6px;
+    }
+
+    .inside-message > p:last-child {
+        font-size: 14px;
+
+        line-height: 1.4;
+    }
+
+}
+
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 360px) {
+
+    .inside-message {
+        bottom: 52px !important;
+
+        padding: 5px 12px;
+    }
+
+    .inside-message h1 {
+        font-size: 27px;
+    }
+
+    .inside-message > p:last-child {
+        font-size: 13px;
+    }
+
+}
+
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+
+        transition-duration: 0.01ms !important;
+    }
+
+    .inside-frame-image {
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+}
+
+
+/* ==========================================
+   SCROLL DOWN PROMPT
+   AFTER LOGO REVEAL
+========================================== */
+
+.scroll-down-prompt {
+
+    position: absolute;
+
+    left: 0;
+    right: 0;
+
+    bottom: clamp(18px, 4vh, 36px);
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 5px;
+
+    color: #96776b;
+
+    font-family: 'Cinzel', serif;
+
+    font-size: 10px;
+
+    font-weight: 500;
+
+    letter-spacing: 3px;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform: translateY(12px);
+
+    z-index: 10;
+
+    pointer-events: none;
+
+}
+
+
+/* ==========================================
+   SCROLL ARROW
+========================================== */
+
+.scroll-down-arrow {
+
+    display: inline-block;
+
+    color: #b58b61;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 22px;
+
+    line-height: 1;
+
+    animation: scrollPromptBounce 1.4s ease-in-out infinite;
+
+}
+
+
+/* ==========================================
+   ARROW BOUNCE ANIMATION
+========================================== */
+
+@keyframes scrollPromptBounce {
+
+    0%, 100% {
+
+        transform: translateY(0);
+
+    }
+
+    50% {
+
+        transform: translateY(7px);
+
+    }
+
+}
+
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .scroll-down-arrow {
+
+        animation: none;
+
+    }
+
+}
+
+/* SCROLL DOWN PROMPT */
+
+.scroll-down-prompt {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 25px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #96776b;
+
+    opacity: 0;
+    visibility: hidden;
+
+    z-index: 20;
+    pointer-events: none;
+}
+
+.scroll-down-arrow {
+    font-size: 22px;
+    color: #b58b61;
+    animation: scrollPromptBounce 1.4s ease-in-out infinite;
+}
+
+@keyframes scrollPromptBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(7px);
+    }
+}

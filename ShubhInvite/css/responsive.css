@@ -1,0 +1,171 @@
+/* ==========================================
+   MOBILE DEVICES
+========================================== */
+
+@media (max-width: 600px) {
+
+    .envelope-wrapper {
+        width: min(94vw, calc((100vh - 190px) * 0.6667));
+        width: min(94vw, calc((100svh - 190px) * 0.6667));
+
+        max-height: 76vh;
+        max-height: 76svh;
+    }
+
+    .inside-message {
+        width: 96%;
+        bottom: 2%;
+    }
+
+    .inside-message h1 {
+        font-size: clamp(29px, 8vw, 36px);
+    }
+
+    .inside-subtitle {
+        font-size: 10px;
+        letter-spacing: 2.5px;
+    }
+
+    .inside-message > p:last-child {
+        font-size: 15px;
+    }
+
+    .opening-instruction {
+        margin-top: 18px;
+        gap: 10px;
+    }
+
+    .opening-instruction p {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .instruction-line {
+        width: 18px;
+    }
+
+}
+
+
+/* ==========================================
+   TABLETS
+========================================== */
+
+@media (min-width: 601px) and (max-width: 1024px) {
+
+    .envelope-wrapper {
+        width: min(75vw, calc((100vh - 200px) * 0.6667));
+        width: min(75vw, calc((100svh - 200px) * 0.6667));
+
+        max-height: 78vh;
+        max-height: 78svh;
+    }
+
+    .inside-message {
+        width: 94%;
+        bottom: 2%;
+    }
+
+    .inside-message h1 {
+        font-size: clamp(36px, 5vw, 46px);
+    }
+
+    .inside-message > p:last-child {
+        font-size: 17px;
+    }
+
+}
+
+
+/* ==========================================
+   LAPTOPS AND DESKTOPS
+========================================== */
+
+@media (min-width: 1025px) {
+
+    .envelope-wrapper {
+        width: min(
+            52vw,
+            520px,
+            calc((100vh - 210px) * 0.6667)
+        );
+
+        width: min(
+            52vw,
+            520px,
+            calc((100svh - 210px) * 0.6667)
+        );
+
+        max-height: 78vh;
+        max-height: 78svh;
+    }
+
+    .inside-message {
+        width: 96%;
+        max-width: 650px;
+        bottom: 18px;
+    }
+
+    .inside-message h1 {
+        font-size: clamp(38px, 3.2vw, 48px);
+    }
+
+    .inside-subtitle {
+        font-size: 12px;
+        letter-spacing: 4px;
+    }
+
+    .inside-message > p:last-child {
+        font-size: 18px;
+    }
+
+    .opening-instruction {
+        margin-top: 22px;
+    }
+
+}
+
+
+/* ==========================================
+   LARGE DESKTOP SCREENS
+========================================== */
+
+@media (min-width: 1600px) {
+
+    .envelope-wrapper {
+        width: min(
+            30vw,
+            560px,
+            calc((100vh - 210px) * 0.6667)
+        );
+
+        width: min(
+            30vw,
+            560px,
+            calc((100svh - 210px) * 0.6667)
+        );
+    }
+
+}
+
+
+/* ==========================================
+   SMALL MOBILE DEVICES
+========================================== */
+
+@media (max-width: 360px) {
+
+    .inside-message h1 {
+        font-size: 29px;
+    }
+
+    .inside-subtitle {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .inside-message > p:last-child {
+        font-size: 14px;
+    }
+
+}

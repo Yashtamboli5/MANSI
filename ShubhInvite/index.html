@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#f8eee8">
+
+    <meta name="description"
+          content="A beautiful digital wedding invitation for Mansi and Tushar.">
+
+    <title>ShubhInvite | Mansi & Tushar</title>
+
+
+    <!-- EXISTING CSS FILES -->
+
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/envelope.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/date-reveal.css">
+    <link rel="stylesheet" href="css/invitation-details.css">
+
+    <!-- CELEBRATIONS CSS -->
+
+    <link rel="stylesheet" href="css/celebrations.css">
+
+
+    <!-- GOOGLE FONTS -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Cinzel:wght@400;500;600;700&family=Playball&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap"
+          rel="stylesheet">
+
+
+    <!-- GSAP -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/gsap.min.js"></script>
+
+</head>
+
+
+<body class="invitation-locked">
+
+
+<!-- ==========================================
+     BACKGROUND WEDDING MUSIC
+========================================== -->
+
+<audio id="weddingMusic" preload="auto" loop>
+
+    <source
+        src="assets/music/Wedding%20Invitation%20Jashn-e-Bahara%20-%20Jodhaa%20Akbar.mp3"
+        type="audio/mpeg">
+
+</audio>
+
+
+
+<main class="invitation-container">
+
+
+    <!-- ======================================
+         SECTION 1: ENVELOPE AND LOGO REVEAL
+    ======================================= -->
+
+    <section class="envelope-screen" id="envelopeScreen">
+
+        <div class="ambient-light"></div>
+
+        <div class="envelope-scene">
+
+            <div class="envelope-wrapper" id="envelopeWrapper">
+
+
+                <!-- INNER LINER -->
+
+                <img
+                    src="assets/images/envelope/inner-liner.png"
+                    class="inner-liner"
+                    id="innerLiner"
+                    alt="Floral invitation interior">
+
+
+                <!-- ENVELOPE BASE -->
+
+                <img
+                    src="assets/images/envelope/envelope-base.png"
+                    class="envelope-base"
+                    id="envelopeBase"
+                    alt="Wedding invitation envelope">
+
+
+                <!-- COUPLE IMAGE -->
+
+                <img
+                    src="assets/images/inside-frame/wedding-couple.png"
+                    class="inside-frame-image"
+                    id="insideFrameImage"
+                    alt="Wedding couple illustration"
+                    aria-hidden="true">
+
+
+                <!-- LEFT FLAP -->
+
+                <div class="flap flap-left" id="leftFlap">
+
+                    <img
+                        src="assets/images/envelope/envelope-left-flap.png"
+                        alt="">
+
+                </div>
+
+
+                <!-- RIGHT FLAP -->
+
+                <div class="flap flap-right" id="rightFlap">
+
+                    <img
+                        src="assets/images/envelope/envelope-right-flap.png"
+                        alt="">
+
+                </div>
+
+
+                <!-- GOLDEN SEAL -->
+
+                <button
+                    class="seal-button"
+                    id="openSeal"
+                    type="button"
+                    aria-label="Open wedding invitation">
+
+                    <img
+                        src="assets/images/envelope/gold-seal.png"
+                        alt="Mansi and Tushar wedding seal">
+
+                </button>
+
+
+            </div>
+
+        </div>
+
+
+            <!-- SCROLL DOWN PROMPT -->
+
+        <div class="scroll-down-prompt" id="scrollDownPrompt">
+
+            <span>SCROLL DOWN</span>
+
+            <span class="scroll-down-arrow">↓</span>
+
+        </div>
+
+
+        <!-- OPENING INSTRUCTION -->
+
+        <div class="opening-instruction" id="openingInstruction">
+
+            <span class="instruction-line"></span>
+
+            <p>CLICK THE SEAL TO OPEN</p>
+
+            <span class="instruction-line"></span>
+
+        </div>
+
+
+        <!-- INVITATION MESSAGE REMOVED
+             Keep this element for JavaScript compatibility. -->
+
+        <div class="inside-message" id="insideMessage">
+
+        </div>
+
+
+        <!-- EXISTING FLORAL ANIMATION -->
+
+        <div
+            class="floral-stage"
+            id="floralStage"
+            aria-hidden="true">
+        </div>
+
+        <!-- SCROLL DOWN PROMPT -->
+
+        <div class="scroll-down-prompt" id="scrollDownPrompt">
+
+            <span>SCROLL DOWN</span>
+
+            <span class="scroll-down-arrow">↓</span>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ======================================
+         SECTION 2: WEDDING DATE HEART REVEAL
+    ======================================= -->
+
+    <section
+        class="date-reveal-section"
+        id="dateRevealSection">
+
+
+        <!-- SPECIAL REVEAL HEADING -->
+
+        <div class="date-heading reveal-wipe">
+
+            <h2>A SPECIAL REVEAL</h2>
+
+        </div>
+
+
+        <!-- HEART AREA -->
+
+        <div class="heart-area">
+
+            <p class="heart-instruction reveal-wipe">
+                DISCOVER OUR SPECIAL DAY
+            </p>
+
+
+            <!-- SCRATCHABLE HEART -->
+
+            <div
+                class="scratch-heart-wrap"
+                id="scratchHeartWrap">
+
+
+                <svg
+                    class="heart-date-base"
+                    viewBox="0 0 300 270"
+                    aria-hidden="true">
+
+                    <path
+                        d="M150 240
+                           C120 215 30 155 30 90
+                           C30 25 100 10 150 65
+                           C200 10 270 25 270 90
+                           C270 155 180 215 150 240Z"
+                        fill="#fff5f2"
+                        stroke="#c99b56"
+                        stroke-width="3">
+
+                    </path>
+
+                </svg>
+
+
+                <!-- WEDDING DATE -->
+
+                <div class="heart-date-content">
+
+                    <span class="heart-date-small">
+                        THE WEDDING DAY
+                    </span>
+
+                    <strong>28</strong>
+
+                    <span class="heart-date-month">
+                        DECEMBER
+                    </span>
+
+                    <span class="heart-date-year">
+                        2026
+                    </span>
+
+                </div>
+
+
+                <!-- SCRATCH CANVAS -->
+
+                <canvas
+                    id="scratchCanvas"
+                    class="scratch-canvas"
+                    aria-label="Scratch the heart to reveal the wedding date"
+                    role="button"
+                    tabindex="0">
+
+                </canvas>
+
+
+            </div>
+
+
+            <!-- SCRATCH HINT -->
+
+            <p
+                class="scratch-hint"
+                id="scratchHint">
+
+                Gently scratch the heart to reveal our date
+
+            </p>
+
+
+        </div>
+
+
+        <!-- HEART FLOWER BURST EFFECT -->
+
+        <div
+            class="heart-flower-burst"
+            id="heartFlowerBurst"
+            aria-hidden="true">
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ==========================================
+         SECTION 3: CODE-BASED WEDDING INVITATION
+    =========================================== -->
+
+    <section
+        class="invitation-details-section"
+        id="invitationDetailsSection">
+
+
+        <div class="invitation-card" id="invitationCard">
+
+
+            <!-- 1. TOP FLORAL DECORATION -->
+
+            <div class="invite-top-flower invite-reveal-item">
+
+                <img
+                    src="assets/images/Invitation%20template/flower%20medium.png"
+                    alt="Decorative wedding flowers">
+
+            </div>
+
+
+
+            <!-- 2. LORD GANESHA -->
+
+            <div class="invite-ganesha invite-reveal-item">
+
+                <img
+                    src="assets/images/Invitation%20template/ganesha.png"
+                    alt="Lord Ganesha">
+
+            </div>
+
+
+
+            <!-- 3. SANSKRIT SHLOKA -->
+
+            <div class="invite-shloka invite-reveal-item">
+
+                <p lang="sa">
+                    वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>
+                    निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥
+                </p>
+
+            </div>
+
+
+            <!-- 4. GOLD DIVIDER BETWEEN SHLOKA AND WELCOME -->
+
+            <div class="invite-ornamental-divider invite-reveal-item">
+
+                <span class="ornamental-line"></span>
+
+                <span class="ornamental-center">❀</span>
+
+                <span class="ornamental-line"></span>
+
+            </div>
+
+
+
+            <!-- 5. INVITATION MESSAGE -->
+
+            <div class="invite-welcome invite-reveal-item">
+
+                <p>
+                    Warmly invite you to join us in celebrating our
+                    Journey together.
+                </p>
+
+                <p>
+                    Your presence holds Immense Significance for us
+                    & would make our day complete.
+                </p>
+
+            </div>
+
+
+
+            <!-- 6. GOLD DIVIDER BETWEEN WELCOME AND WEDDING OF -->
+
+            <div class="invite-ornamental-divider invite-reveal-item">
+
+                <span class="ornamental-line"></span>
+
+                <span class="ornamental-center">❀</span>
+
+                <span class="ornamental-line"></span>
+
+            </div>
+
+
+
+            <!-- 7. WEDDING OF -->
+
+            <div class="invite-wedding-title invite-reveal-item">
+
+                WEDDING OF
+
+            </div>
+
+
+
+            <!-- 8. BRIDE DETAILS -->
+
+            <div class="invite-person bride-details">
+
+
+                <div class="invite-name invite-reveal-item">
+
+                    MANSI
+
+                </div>
+
+
+                <div class="invite-family invite-reveal-item">
+
+                    <p>
+                        (D/O. Mrs. Yogita &amp; Mr. Harish Ratilal Tamboli)
+                    </p>
+
+                    <p>
+                        Beloved Niece of Mrs. Rupali & Mr. Jayantilal Ratilal Tamboli
+                    </p>
+                </div>
+
+
+            </div>
+
+
+
+            <!-- 9. DECORATIVE WITH SECTION -->
+
+            <div class="invite-with invite-reveal-item">
+
+                <span class="with-ornament with-left"
+                      aria-hidden="true">❧</span>
+
+                <strong>WITH</strong>
+
+                <span class="with-ornament with-right"
+                      aria-hidden="true">❧</span>
+
+            </div>
+
+
+
+            <!-- 10. GROOM DETAILS -->
+
+            <div class="invite-person groom-details">
+
+
+                <div class="invite-name invite-reveal-item">
+
+                    TUSHAR
+
+                </div>
+
+
+                <div class="invite-family invite-reveal-item">
+
+                    <p>
+                        (S/O. Mrs. Surekha &amp; Late Shri Dnyaneshwar. K. Saupure)
+                    </p>
+
+                    <p>
+                        Younger brother of Mrs. Ruchita & Mr. Yuraj Dnyaneshwar Saupre
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- 11. BOTTOM FLORAL DECORATION -->
+
+            <div class="invite-bottom-flower invite-reveal-item">
+
+                <img
+                    src="assets/images/Invitation%20template/lower%20side%20flower%20image.png"
+                    alt="Decorative wedding flowers">
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ==========================================
+         SECTION 4: WEDDING CELEBRATIONS
+         AFTER WEDDING INVITATION
+    =========================================== -->
+
+    <section
+        class="celebrations-section"
+        id="celebrationsSection">
+
+
+        <div class="celebrations-card" id="celebrationsCard">
+
+
+            <!-- 1. TOP FLORAL DECORATION -->
+
+            <div class="celebration-reveal-item celebration-top-flower">
+
+                <img
+                    src="assets/images/Invitation%20template/flower%20medium.png"
+                    alt="Decorative wedding flowers">
+
+            </div>
+
+
+
+            <!-- 2. TOP ORNAMENT -->
+
+            <div
+                class="celebration-reveal-item celebration-top-ornament"
+                aria-hidden="true">
+
+                ❧ ❀ ❧
+
+            </div>
+
+
+
+            <!-- 3. CELEBRATIONS HEADING -->
+
+            <h2 class="celebration-reveal-item celebrations-heading">
+
+                CELEBRATIONS
+
+            </h2>
+
+
+
+            <!-- 4. HEADING DIVIDER -->
+
+            <div
+                class="celebration-reveal-item celebration-heading-divider"
+                aria-hidden="true">
+
+                <span></span>
+
+                <strong>❧ ❀ ❧</strong>
+
+                <span></span>
+
+            </div>
+
+
+
+            <!-- ==================================
+                5. MEHENDI EVENT
+            =================================== -->
+
+            <article class="celebration-event mehendi-event celebration-reveal-item">
+
+                <div class="event-image event-mehendi-image">
+
+                    <img
+                        src="assets/images/Celebrations/mehendi.png"
+                        alt="Mehendi ceremony hands">
+
+                </div>
+
+                <div class="event-information">
+
+                    <h3 class="event-name">
+
+                        <span class="event-name-flourish" aria-hidden="true">❧</span>
+
+                        Mehendi
+
+                        <span class="event-name-flourish" aria-hidden="true">❧</span>
+
+                    </h3>
+
+                    <p class="event-date">
+
+                        <span class="event-icon" aria-hidden="true">▦</span>
+
+                        <span>
+                            Saturday, 26<sup>th</sup> Dec 2026
+                        </span>
+
+                    </p>
+
+                    <p class="event-time">
+                        <span class="event-time-icon" aria-hidden="true">◷</span>
+                        <span><strong>Time:</strong> 4 to 6 PM</span>
+                    </p>
+
+                    <p class="event-venue">
+
+                        <span class="event-icon venue-icon" aria-hidden="true">♥</span>
+
+                        <span>
+                            <strong>Venue:</strong>
+                            Kunal Studio, Gujjar Galli, Navapur
+                        </span>
+
+                    </p>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- MEHENDI / HALDI DIVIDER -->
+
+            <div
+                class="celebration-event-divider celebration-reveal-item"
+                aria-hidden="true">
+
+                <span></span>
+
+                <strong>✿</strong>
+
+                <span></span>
+
+            </div>
+
+
+
+            <!-- ==================================
+                 6. HALDI EVENT
+            =================================== -->
+
+            <article class="celebration-event haldi-event celebration-reveal-item">
+
+
+                <div class="event-image event-haldi-image">
+
+                    <img
+                        src="assets/images/Celebrations/haldi.png"
+                        alt="Haldi ceremony turmeric and flowers">
+
+                </div>
+
+
+                <div class="event-information">
+
+
+                    <h3 class="event-name">
+
+                        <span class="event-name-flourish"
+                              aria-hidden="true">❧</span>
+
+                        Haldi
+
+                        <span class="event-name-flourish"
+                              aria-hidden="true">❧</span>
+
+                    </h3>
+
+
+                    <p class="event-date">
+
+                        <span class="event-icon"
+                              aria-hidden="true">▦</span>
+
+                        <span>
+                            Sunday, 27<sup>th</sup> Dec 2026
+                        </span>
+
+                    </p>
+
+                    <p class="event-time">
+                        <span class="event-time-icon" aria-hidden="true">◷</span>
+                        <span><strong>Time:</strong> 10:00 AM</span>
+                    </p>
+
+
+                    <p class="event-venue">
+
+                        <span class="event-icon venue-icon"
+                              aria-hidden="true">♥</span>
+
+                        <span>
+                            <strong>Venue:</strong>
+                            Kunal Studio, Gujjar Galli, Navapur
+                        </span>
+
+                    </p>
+
+
+                </div>
+
+
+            </article>
+
+
+
+            <!-- HALDI / WEDDING DIVIDER -->
+
+            <div
+                class="celebration-event-divider celebration-reveal-item"
+                aria-hidden="true">
+
+                <span></span>
+
+                <strong>✿</strong>
+
+                <span></span>
+
+            </div>
+
+
+
+            <!-- ==================================
+                 7. WEDDING EVENT
+            =================================== -->
+
+            <article class="celebration-event wedding-event celebration-reveal-item">
+
+
+                <div class="event-image wedding-garland-image">
+
+                    <img
+                        src="assets/images/Celebrations/wedding-garland.png"
+                        alt="Wedding flower garland">
+
+                </div>
+
+
+                <div class="event-information">
+
+
+                    <h3 class="event-name">
+
+                        <span class="event-name-flourish"
+                              aria-hidden="true">❧</span>
+
+                        Wedding
+
+                        <span class="event-name-flourish"
+                              aria-hidden="true">❧</span>
+
+                    </h3>
+
+
+                    <p class="event-date">
+
+                        <span class="event-icon"
+                              aria-hidden="true">▦</span>
+
+                        <span>
+                            Monday, 28<sup>th</sup> Dec 2026
+                        </span>
+
+                    </p>
+
+                    <p class="event-time">
+                        <span class="event-time-icon" aria-hidden="true">◷</span>
+                        <span><strong>Muhurat:</strong> 11:20 AM Onward</span>
+                    </p>
+
+
+                    <p class="event-venue">
+
+                        <span class="event-icon venue-icon"
+                              aria-hidden="true">♥</span>
+
+                        <span>
+                            <strong>Venue:</strong>
+                            Sheetal Society, Near Jayaram Temple,<br>
+                            Navapur, Dist. Nandurbar
+                        </span>
+
+                    </p>
+
+
+                </div>
+
+
+                <div class="event-image wedding-havan-image">
+
+                    <img
+                        src="assets/images/Celebrations/havan-kund.png"
+                        alt="Sacred wedding fire">
+
+                </div>
+
+
+            </article>
+
+
+
+            <!-- 8. BOTTOM ORNAMENT -->
+
+            <div
+                class="celebration-bottom-ornament celebration-reveal-item"
+                aria-hidden="true">
+
+                <span></span>
+
+                <strong>❧ ❀ ❧</strong>
+
+                <span></span>
+
+            </div>
+
+
+
+            <!-- 9. BOTTOM FLORAL DECORATION -->
+
+            <div class="celebration-bottom-flower celebration-reveal-item">
+
+                <img
+                    src="assets/images/Invitation%20template/lower%20side%20flower%20image.png"
+                    alt="Decorative flowers at the bottom of the celebrations">
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+</main>
+
+
+
+<!-- ==========================================
+     GLOBAL FALLING PETALS
+========================================== -->
+
+<div
+    class="global-petal-stage"
+    id="globalPetalStage"
+    aria-hidden="true">
+
+</div>
+
+
+
+<!-- ==========================================
+     EXISTING JAVASCRIPT FILES
+========================================== -->
+
+<script src="js/main.js"></script>
+
+<script src="js/envelope.js"></script>
+
+<script src="js/animations.js"></script>
+
+<script src="js/date-reveal.js"></script>
+
+
+<!-- INVITATION ANIMATION -->
+
+<script src="js/invitation-details.js"></script>
+
+
+<!-- CELEBRATIONS ANIMATION -->
+
+<script src="js/celebrations.js"></script>
+
+
+<!-- BACKGROUND MUSIC -->
+
+<script src="js/music.js"></script>
+
+
+</body>
+
+</html>

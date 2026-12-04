@@ -1,0 +1,1454 @@
+/* =====================================================
+   SHUBHINVITE - CODE BASED WEDDING INVITATION
+   MANSI & TUSHAR
+===================================================== */
+
+
+/* =====================================================
+   MAIN INVITATION SECTION
+===================================================== */
+
+.invitation-details-section {
+    position: relative;
+
+    width: 100%;
+    min-height: auto;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    margin-top: 0;
+    padding: 0 20px 35px;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #fffaf3 0%,
+            #fbf1e6 60%,
+            #f5e8da 100%
+        );
+}
+
+
+/* =====================================================
+   INVITATION CARD
+===================================================== */
+
+.invitation-card {
+    position: relative;
+
+    width: 100%;
+    max-width: 1050px;
+
+    margin: 0 auto;
+    padding: 0 25px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #fffaf3 0%,
+            #fbf1e6 65%,
+            #f8eee3 100%
+        );
+
+    color: #711f20;
+}
+
+
+/* =====================================================
+   COMMON REVEAL ELEMENTS
+   OPTIMIZED TRANSFORM + OPACITY
+===================================================== */
+
+.invite-reveal-item {
+    position: relative;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform: translateY(18px);
+
+    transition-property: opacity, transform;
+
+    transition-duration: 1.2s;
+
+    transition-timing-function:
+        cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+
+/* Sequential reveal */
+
+.invite-reveal-item.is-revealed {
+    opacity: 1;
+
+    visibility: visible;
+
+    transform: translateY(0);
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .invite-reveal-item {
+        opacity: 1;
+
+        visibility: visible;
+
+        transform: none;
+
+        transition: none;
+    }
+
+}
+
+/* =====================================================
+   TOP FLORAL DECORATION
+===================================================== */
+
+.invite-top-flower {
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin: 0 auto 8px;
+
+    z-index: 2;
+}
+
+.invite-top-flower img {
+    display: block;
+
+    width: 100%;
+    max-width: 1000px;
+
+    height: auto;
+
+    object-fit: contain;
+    object-position: center;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+
+/* =====================================================
+   LORD GANESHA
+===================================================== */
+
+.invite-ganesha {
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin: 0 auto 8px;
+}
+
+.invite-ganesha img {
+    display: block;
+
+    width: clamp(125px, 18vw, 195px);
+
+    height: auto;
+
+    object-fit: contain;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+
+/* =====================================================
+   SANSKRIT SHLOKA
+===================================================== */
+
+.invite-shloka {
+    width: 100%;
+    max-width: 750px;
+
+    margin: 0 auto 24px;
+
+    padding: 0 10px;
+}
+
+.invite-shloka p {
+    margin: 0;
+
+    font-family: 'Noto Serif Devanagari', serif;
+
+    font-size: clamp(17px, 2.1vw, 23px);
+
+    font-weight: 500;
+
+    line-height: 1.65;
+
+    letter-spacing: 0.2px;
+
+    color: #8d2928;
+}
+
+
+/* =====================================================
+   INVITATION WELCOME MESSAGE
+===================================================== */
+
+.invite-welcome {
+    width: 100%;
+    max-width: 900px;
+
+    margin: 0 auto 22px;
+
+    padding: 0 8px;
+}
+
+.invite-welcome p {
+    margin: 0;
+
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: clamp(17px, 2.3vw, 25px);
+
+    font-weight: 600;
+
+    font-style: italic;
+
+    line-height: 1.35;
+
+    letter-spacing: 0.2px;
+
+    color: #652324;
+}
+
+.invite-welcome p + p {
+    margin-top: 2px;
+}
+
+
+/* =====================================================
+   GOLD DECORATIVE DIVIDER
+===================================================== */
+
+/* =====================================================
+   PREMIUM ORNAMENTAL DIVIDERS
+===================================================== */
+
+
+/* GOLD DIVIDER WITH CENTRAL ORNAMENT */
+
+.invite-ornamental-divider {
+    width: min(88%, 500px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    margin: 15px auto 18px;
+
+    position: relative;
+    z-index: 3;
+}
+
+
+/* GOLD HORIZONTAL LINES */
+
+.ornamental-line {
+    flex: 1;
+
+    height: 1.5px;
+
+    background: linear-gradient(
+        to right,
+        transparent 0%,
+        #d7a04b 20%,
+        #bd7627 50%,
+        #d7a04b 80%,
+        transparent 100%
+    );
+}
+
+
+/* CENTRAL ORNAMENT */
+
+.ornamental-center {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    font-family: serif;
+    font-size: 27px;
+
+    color: #bd7627;
+
+    line-height: 1;
+}
+
+.ornamental-center::before,
+.ornamental-center::after {
+    content: "◆";
+
+    position: absolute;
+
+    font-size: 7px;
+
+    color: #bd7627;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+}
+
+.ornamental-center::before {
+    left: -5px;
+}
+
+.ornamental-center::after {
+    right: -5px;
+}
+
+
+/* =====================================================
+   DECORATIVE WITH DIVIDER
+===================================================== */
+
+.invite-with {
+    width: min(88%, 500px);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 13px;
+
+    margin: 12px auto 8px;
+}
+
+
+/* LINES */
+
+.invite-with > span:not(.with-ornament) {
+    flex: 1;
+    height: 1.5px;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        #bd7627,
+        #bd7627
+    );
+}
+
+
+/* WITH TEXT */
+
+.invite-with strong {
+    font-family: 'Cinzel', serif;
+
+    font-size: clamp(21px, 3vw, 28px);
+
+    font-weight: 500;
+
+    letter-spacing: 2px;
+
+    color: #8a2425;
+
+    white-space: nowrap;
+}
+
+
+/* ORNAMENTAL FLOURISHES */
+
+.with-ornament {
+    display: inline-block;
+
+    font-family: Georgia, serif;
+
+    font-size: 36px;
+
+    font-weight: normal;
+
+    line-height: 1;
+
+    color: #a63836;
+
+    transform: rotate(180deg);
+
+    white-space: nowrap;
+}
+
+
+/* =====================================================
+   RESPONSIVE ORNAMENTS
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .invite-ornamental-divider {
+        width: 88%;
+        margin: 12px auto 15px;
+        gap: 7px;
+    }
+
+    .ornamental-center {
+        width: 29px;
+        height: 29px;
+        font-size: 24px;
+    }
+
+    .invite-with {
+        width: 90%;
+        gap: 8px;
+        margin: 10px auto 7px;
+    }
+
+    .invite-with strong {
+        font-size: 19px;
+    }
+
+    .with-ornament {
+        font-size: 29px;
+    }
+
+}
+
+@media (max-width: 360px) {
+
+    .invite-ornamental-divider {
+        width: 92%;
+    }
+
+    .with-ornament {
+        font-size: 25px;
+    }
+
+}
+
+
+/* =====================================================
+   WEDDING OF HEADING
+===================================================== */
+
+.invite-wedding-title {
+    margin: 0 auto 0;
+
+    font-family: 'Gabriola', serif;
+
+    font-size: clamp(25px, 4vw, 39px);
+
+    font-weight: 500;
+
+    letter-spacing: 2px;
+
+    line-height: 1.3;
+
+    color: #8a2425;
+}
+
+
+/* =====================================================
+   BRIDE AND GROOM CONTAINER
+===================================================== */
+
+.invite-person {
+    width: 100%;
+    max-width: 950px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+}
+
+
+/* =====================================================
+   MANSI AND TUSHAR NAMES
+===================================================== */
+
+.invite-name {
+    position: relative;
+
+    margin: 0 auto 5px;
+
+    font-family: 'Cinzel', serif;
+
+    font-size: clamp(55px, 9vw, 100px);
+
+    font-weight: 500;
+
+    line-height: 1.1;
+
+    letter-spacing: 1px;
+
+    color: #c17b24;
+
+    text-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+
+/* =====================================================
+   FAMILY DETAILS
+===================================================== */
+
+.invite-family {
+    width: 100%;
+
+    padding: 0 5px;
+
+    margin: 0 auto;
+}
+
+.invite-family p {
+    margin: 0 auto;
+
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: clamp(16px, 2.15vw, 23px);
+
+    font-weight: 600;
+
+    font-style: italic;
+
+    line-height: 1.4;
+
+    letter-spacing: 0.15px;
+
+    color: #612626;
+}
+
+
+/* =====================================================
+   SPACE BETWEEN BRIDE AND GROOM
+===================================================== */
+
+.bride-details {
+    margin-bottom: 15px;
+}
+
+.groom-details {
+    margin-bottom: 0;
+}
+
+
+/* =====================================================
+   WITH SECTION
+===================================================== */
+
+.invite-with {
+    width: min(75%, 500px);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 18px;
+
+    margin: 12px auto 8px;
+}
+
+.invite-with span {
+    flex: 1;
+
+    height: 1px;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        #bd8130,
+        #bd8130
+    );
+}
+
+.invite-with strong {
+    font-family: 'Cinzel', serif;
+
+    font-size: clamp(21px, 3vw, 29px);
+
+    font-weight: 500;
+
+    letter-spacing: 2px;
+
+    color: #8a2425;
+}
+
+
+/* =====================================================
+   BOTTOM FLORAL DECORATION
+===================================================== */
+
+.invite-bottom-flower {
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin: 18px auto 0;
+
+    z-index: 2;
+}
+
+.invite-bottom-flower img {
+    display: block;
+
+    width: 100%;
+    max-width: 1000px;
+
+    height: auto;
+
+    object-fit: contain;
+    object-position: center;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+
+/* =====================================================
+   TABLET RESPONSIVE
+===================================================== */
+
+@media (min-width: 601px) and (max-width: 1024px) {
+
+    .invitation-details-section {
+        padding: 0 18px 30px;
+    }
+
+    .invitation-card {
+        max-width: 850px;
+        padding: 0 18px;
+    }
+
+    .invite-top-flower img,
+    .invite-bottom-flower img {
+        max-width: 850px;
+    }
+
+    .invite-ganesha img {
+        width: clamp(125px, 19vw, 175px);
+    }
+
+    .invite-name {
+        font-size: clamp(60px, 9vw, 85px);
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE RESPONSIVE
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .invitation-details-section {
+        padding: 0 8px 25px;
+    }
+
+    .invitation-card {
+        width: 100%;
+        padding: 0 7px;
+    }
+
+
+    /* Top flowers */
+
+    .invite-top-flower {
+        margin-bottom: 5px;
+    }
+
+    .invite-top-flower img {
+        width: 100%;
+    }
+
+
+    /* Ganesha */
+
+    .invite-ganesha {
+        margin-bottom: 6px;
+    }
+
+    .invite-ganesha img {
+        width: clamp(115px, 36vw, 150px);
+    }
+
+
+    /* Shloka */
+
+    .invite-shloka {
+        margin-bottom: 17px;
+        padding: 0 3px;
+    }
+
+    .invite-shloka p {
+        font-size: clamp(14px, 4vw, 18px);
+        line-height: 1.7;
+    }
+
+
+    /* Welcome message */
+
+    .invite-welcome {
+        margin-bottom: 17px;
+        padding: 0 3px;
+    }
+
+    .invite-welcome p {
+        font-size: clamp(15px, 4.1vw, 19px);
+        line-height: 1.4;
+    }
+
+
+    /* Divider */
+
+    .invite-divider {
+        width: 80%;
+        margin-bottom: 13px;
+    }
+
+
+    /* Wedding heading */
+
+    .invite-wedding-title {
+        font-size: clamp(23px, 6vw, 30px);
+        letter-spacing: 1.5px;
+    }
+
+
+    /* Names */
+
+    .invite-name {
+        font-size: clamp(46px, 12vw, 66px);
+        line-height: 1.15;
+        letter-spacing: 0;
+        margin-bottom: 5px;
+    }
+
+
+    /* Family details */
+
+    .invite-family {
+        padding: 0 3px;
+    }
+
+    .invite-family p {
+        font-size: clamp(14px, 3.8vw, 17px);
+        line-height: 1.45;
+    }
+
+
+    /* Bride and groom spacing */
+
+    .bride-details {
+        margin-bottom: 12px;
+    }
+
+
+    /* WITH */
+
+    .invite-with {
+        width: 85%;
+        gap: 12px;
+        margin: 10px auto 7px;
+    }
+
+    .invite-with strong {
+        font-size: 22px;
+    }
+
+
+    /* Bottom flowers */
+
+    .invite-bottom-flower {
+        margin-top: 14px;
+    }
+
+    .invite-bottom-flower img {
+        width: 100%;
+    }
+
+}
+
+
+/* =====================================================
+   SMALL MOBILE RESPONSIVE
+===================================================== */
+
+@media (max-width: 360px) {
+
+    .invitation-details-section {
+        padding-left: 5px;
+        padding-right: 5px;
+    }
+
+    .invitation-card {
+        padding-left: 4px;
+        padding-right: 4px;
+    }
+
+    .invite-ganesha img {
+        width: 115px;
+    }
+
+    .invite-shloka p {
+        font-size: 14px;
+    }
+
+    .invite-welcome p {
+        font-size: 15px;
+    }
+
+    .invite-name {
+        font-size: 45px;
+    }
+
+    .invite-family p {
+        font-size: 13.5px;
+    }
+
+}
+
+
+/* =====================================================
+   LARGE DESKTOP
+===================================================== */
+
+@media (min-width: 1400px) {
+
+    .invitation-card {
+        max-width: 1100px;
+    }
+
+    .invite-top-flower img,
+    .invite-bottom-flower img {
+        max-width: 1050px;
+    }
+
+}
+
+
+/* =====================================================
+   ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .invite-reveal-item {
+        opacity: 1;
+        visibility: visible;
+        clip-path: none;
+        animation: none !important;
+    }
+
+}
+
+/* ==========================================
+   INVITATION TYPOGRAPHY REFINEMENT
+========================================== */
+
+/* Welcome message */
+
+.invite-welcome p {
+    font-size: clamp(15px, 1.9vw, 21px);
+    line-height: 1.3;
+    letter-spacing: 0;
+}
+
+
+/* Wedding heading */
+
+.invite-wedding-title {
+    font-size: clamp(23px, 3.5vw, 34px);
+    letter-spacing: 1.5px;
+    margin-bottom: 0;
+}
+
+
+/* Bride and groom names */
+
+.invite-name {
+    font-size: clamp(48px, 7.5vw, 82px);
+    letter-spacing: 0;
+    line-height: 1.05;
+    margin-bottom: 6px;
+}
+
+
+/* Family details */
+
+.invite-family {
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+}
+
+.invite-family p {
+    font-size: clamp(15px, 1.8vw, 19px);
+    line-height: 1.3;
+    letter-spacing: 0;
+    font-weight: 600;
+    margin: 0 auto;
+}
+
+
+/* Bride and groom spacing */
+
+.bride-details {
+    margin-bottom: 10px;
+}
+
+
+/* WITH section */
+
+.invite-with {
+    margin: 8px auto 5px;
+    gap: 14px;
+}
+
+.invite-with strong {
+    font-size: clamp(19px, 2.5vw, 25px);
+}
+
+
+/* ==========================================
+   MOBILE TYPOGRAPHY
+========================================== */
+
+@media (max-width: 600px) {
+
+    .invite-welcome p {
+        font-size: 14px;
+        line-height: 1.35;
+    }
+
+    .invite-wedding-title {
+        font-size: 22px;
+        letter-spacing: 1.2px;
+    }
+
+    .invite-name {
+        font-size: 43px;
+        line-height: 1.05;
+    }
+
+    .invite-family {
+        padding: 0;
+    }
+
+    .invite-family p {
+        font-size: 12.5px;
+        line-height: 1.35;
+        letter-spacing: 0;
+    }
+
+    .bride-details {
+        margin-bottom: 9px;
+    }
+
+    .invite-with {
+        margin: 7px auto 5px;
+    }
+
+    .invite-with strong {
+        font-size: 20px;
+    }
+
+}
+
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 360px) {
+
+    .invite-welcome p {
+        font-size: 13.5px;
+    }
+
+    .invite-name {
+        font-size: 40px;
+    }
+
+    .invite-family p {
+        font-size: 12px;
+        line-height: 1.35;
+    }
+
+}
+
+
+/* =====================================================
+   FINAL ORNAMENT CORRECTIONS
+   MANSI & TUSHAR
+===================================================== */
+
+
+/* =====================================================
+   WITH SECTION - FINAL DESIGN
+===================================================== */
+
+.invite-with {
+    position: relative;
+
+    width: min(88%, 520px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: clamp(5px, 1.2vw, 13px);
+
+    margin: 12px auto 8px;
+}
+
+
+/* Horizontal gold lines */
+
+.invite-with::before,
+.invite-with::after {
+
+    content: "";
+
+    display: block;
+
+    flex: 1 1 auto;
+
+    min-width: 12px;
+
+    height: 1px;
+
+    background: linear-gradient(
+        to right,
+        transparent 0%,
+        #c98a48 18%,
+        #a63836 100%
+    );
+
+}
+
+
+/* =====================================================
+   BURGUNDY DECORATIVE FLOURISHES
+===================================================== */
+
+.invite-with > .with-ornament {
+
+    display: inline-block;
+
+    flex: 0 0 auto;
+
+    width: auto;
+    height: auto;
+
+    padding: 0;
+    margin: 0;
+
+    background: none;
+    border: 0;
+
+    color: #a63836;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: clamp(25px, 3.2vw, 36px);
+
+    font-weight: 400;
+
+    line-height: 1;
+
+    white-space: nowrap;
+
+    transform-origin: center;
+
+}
+
+
+/* Left flourish */
+
+.invite-with > .with-left {
+
+    transform: scaleX(-1);
+
+}
+
+
+/* Right flourish */
+
+.invite-with > .with-right {
+
+    transform: none;
+
+}
+
+
+/* =====================================================
+   WITH TEXT
+===================================================== */
+
+.invite-with > strong {
+
+    flex: 0 0 auto;
+
+    margin: 0;
+
+    padding: 0 2px;
+
+    font-family: "Cinzel", serif;
+
+    font-size: clamp(19px, 2.5vw, 25px);
+
+    font-weight: 500;
+
+    letter-spacing: 2px;
+
+    line-height: 1.2;
+
+    color: #8a2425;
+
+    white-space: nowrap;
+
+}
+
+
+/* =====================================================
+   GOLD ORNAMENTAL DIVIDER
+   BETWEEN WELCOME MESSAGE AND WEDDING OF
+===================================================== */
+
+.invite-ornamental-divider {
+
+    width: min(88%, 500px);
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    margin: 15px auto 18px;
+
+    position: relative;
+
+    z-index: 3;
+
+}
+
+
+.invite-ornamental-divider .ornamental-line {
+
+    display: block;
+
+    flex: 1 1 auto;
+
+    height: 1px;
+
+    background: linear-gradient(
+        to right,
+        transparent 0%,
+        #d7a04b 20%,
+        #bd7627 50%,
+        #d7a04b 80%,
+        transparent 100%
+    );
+
+}
+
+
+.invite-ornamental-divider .ornamental-center {
+
+    display: flex;
+
+    flex: 0 0 34px;
+
+    width: 34px;
+    height: 34px;
+
+    align-items: center;
+    justify-content: center;
+
+    color: #bd7627;
+
+    font-family: Georgia, serif;
+
+    font-size: 25px;
+
+    line-height: 1;
+
+}
+
+
+/* =====================================================
+   MOBILE RESPONSIVE
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .invite-with {
+
+        width: 90%;
+
+        gap: 6px;
+
+        margin: 10px auto 7px;
+
+    }
+
+
+    .invite-with > .with-ornament {
+
+        font-size: 27px;
+
+    }
+
+
+    .invite-with > strong {
+
+        font-size: 19px;
+
+        letter-spacing: 1.5px;
+
+    }
+
+
+    .invite-with::before,
+    .invite-with::after {
+
+        min-width: 8px;
+
+    }
+
+
+    .invite-ornamental-divider {
+
+        width: 88%;
+
+        gap: 6px;
+
+        margin: 12px auto 15px;
+
+    }
+
+
+    .invite-ornamental-divider .ornamental-center {
+
+        flex-basis: 29px;
+
+        width: 29px;
+        height: 29px;
+
+        font-size: 23px;
+
+    }
+
+}
+
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 360px) {
+
+    .invite-with {
+
+        width: 94%;
+
+        gap: 4px;
+
+    }
+
+
+    .invite-with > .with-ornament {
+
+        font-size: 23px;
+
+    }
+
+
+    .invite-with > strong {
+
+        font-size: 18px;
+
+    }
+
+}
+
+
+
+/* =====================================================
+   FINAL ORNAMENTAL DIVIDER RESPONSIVE CORRECTION
+===================================================== */
+
+
+/* Desktop and laptop */
+
+.invite-ornamental-divider {
+    width: min(88%, 500px);
+    margin: 15px auto 18px;
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .invite-ornamental-divider {
+        width: 72%;
+        max-width: 290px;
+
+        gap: 6px;
+
+        margin: 11px auto 13px;
+    }
+
+    .invite-ornamental-divider .ornamental-line {
+        height: 1px;
+    }
+
+    .invite-ornamental-divider .ornamental-center {
+        flex: 0 0 29px;
+
+        width: 29px;
+        height: 29px;
+
+        font-size: 23px;
+    }
+
+}
+
+
+/* Small mobile */
+
+@media (max-width: 360px) {
+
+    .invite-ornamental-divider {
+        width: 76%;
+        max-width: 270px;
+    }
+
+}
+
+
+
+
+/* ==========================================
+   MOBILE - REDUCE ORNAMENTAL DIVIDER SPACING
+========================================== */
+
+@media (max-width: 600px) {
+
+    /* Shloka spacing */
+    .invite-shloka {
+        margin-bottom: 8px;
+    }
+
+    /* Both gold ornamental dividers */
+    .invite-ornamental-divider {
+        margin-top: 6px;
+        margin-bottom: 7px;
+
+        gap: 5px;
+    }
+
+    /* Welcome message spacing */
+    .invite-welcome {
+        margin-top: 0;
+        margin-bottom: 8px;
+    }
+
+    /* Keep the ornament compact */
+    .invite-ornamental-divider .ornamental-center {
+        flex-basis: 27px;
+        width: 27px;
+        height: 27px;
+    }
+
+}
+
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 360px) {
+
+    .invite-shloka {
+        margin-bottom: 6px;
+    }
+
+    .invite-ornamental-divider {
+        margin-top: 5px;
+        margin-bottom: 6px;
+    }
+
+    .invite-welcome {
+        margin-bottom: 6px;
+    }
+
+}
+
+/* =====================================================
+   INVITATION BOTTOM FLORAL FINISH
+   Match the top floral image dimensions and presentation.
+   ===================================================== */
+
+.invitation-card .invite-bottom-flower {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 18px auto 0;
+    overflow: visible;
+}
+
+.invitation-card .invite-bottom-flower img {
+    display: block;
+    width: 100%;
+    max-width: 1000px;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+    margin: 0 auto;
+    pointer-events: none;
+    user-select: none;
+}
+
+@media (max-width: 600px) {
+    .invitation-card .invite-bottom-flower {
+        margin-top: 14px;
+    }
+
+    .invitation-card .invite-bottom-flower img {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+    }
+}

@@ -1,0 +1,538 @@
+/* ==========================================
+   SHUBHINVITE - DATE REVEAL
+   UPDATED POSITIONING VERSION
+========================================== */
+
+
+/* ==========================================
+   GLOBAL SCROLL CONTROL
+========================================== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body.invitation-locked {
+    overflow: hidden;
+}
+
+body.invitation-unlocked {
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+
+/* ==========================================
+   ENVELOPE FLOWERS STAY WITH ENVELOPE
+========================================== */
+
+.envelope-screen {
+    position: relative;
+    overflow: hidden;
+}
+
+.envelope-screen > .floral-stage {
+    position: absolute !important;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+
+/* ==========================================
+   DATE REVEAL SECTION
+========================================== */
+
+.date-reveal-section {
+    position: relative;
+    width: 100%;
+    min-height: auto;
+
+    padding: 115px 15px 90px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    background: linear-gradient(
+        145deg,
+        #f8eee3 0%,
+        #f5e9dc 45%,
+        #f9efe6 100%
+    );
+}
+
+
+/* ==========================================
+   A SPECIAL REVEAL HEADING
+========================================== */
+
+.date-heading {
+    position: relative;
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin: 0 auto 20px;
+    z-index: 5;
+
+    opacity: 1;
+    visibility: visible;
+
+    clip-path: inset(0 0 0 0);
+}
+
+.date-heading h2 {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(25px, 4vw, 35px);
+    font-weight: 500;
+    letter-spacing: 3px;
+    color: #735d50;
+    line-height: 1.3;
+    margin: 0;
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* ==========================================
+   SPECIAL REVEAL - WIPE UP ANIMATION
+========================================== */
+
+.date-heading.reveal-wipe {
+    clip-path: inset(0 0 0 0);
+    animation: none;
+}
+
+.date-heading.reveal-wipe.wipe-visible {
+    animation:
+        specialRevealWipeUp
+        1.3s
+        cubic-bezier(0.77, 0, 0.18, 1)
+        both;
+}
+
+@keyframes specialRevealWipeUp {
+    from {
+        clip-path: inset(100% 0 0 0);
+    }
+
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+
+/* ==========================================
+   OTHER WIPE ELEMENTS
+========================================== */
+
+.reveal-wipe {
+    opacity: 1;
+    visibility: visible;
+    clip-path: inset(0 0 0 0);
+}
+
+
+/* ==========================================
+   HEART AREA
+========================================== */
+
+.heart-area {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+/* ==========================================
+   HEART INSTRUCTION
+========================================== */
+
+.heart-instruction {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #a47e75;
+    margin-bottom: 5px;
+    text-align: center;
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* ==========================================
+   SCRATCH HEART CONTAINER
+========================================== */
+
+.scratch-heart-wrap {
+    position: relative;
+
+    width: clamp(235px, 36vw, 310px);
+    aspect-ratio: 300 / 270;
+
+    opacity: 0;
+    transform: translateY(15px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.scratch-heart-wrap.wipe-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ==========================================
+   HEART DATE BASE
+========================================== */
+
+.heart-date-base {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: visible;
+
+    filter:
+        drop-shadow(
+            0 8px 12px rgba(160, 100, 90, 0.12)
+        );
+}
+
+
+/* ==========================================
+   DATE TEXT INSIDE HEART
+========================================== */
+
+.heart-date-content {
+    position: absolute;
+
+    top: 47%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 75%;
+    text-align: center;
+
+    color: #a66a58;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.heart-date-small {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 3px;
+}
+
+.heart-date-content strong {
+    font-family: 'Playball', cursive;
+    font-size: clamp(38px, 6vw, 52px);
+    line-height: 1;
+    font-weight: 400;
+    color: #b8785e;
+}
+
+.heart-date-month {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.heart-date-year {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    letter-spacing: 3px;
+}
+
+
+/* ==========================================
+   SCRATCH CANVAS
+========================================== */
+
+.scratch-canvas {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+    touch-action: none;
+    cursor: crosshair;
+
+    z-index: 5;
+    outline: none;
+}
+
+.scratch-canvas:focus-visible {
+    outline: 2px dashed #c99b56;
+    outline-offset: 5px;
+}
+
+
+/* ==========================================
+   SCRATCH INSTRUCTION
+========================================== */
+
+.scratch-hint {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    color: #a47e75;
+    margin-top: 5px;
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+.scratch-hint.hidden {
+    display: none;
+}
+
+
+/* ==========================================
+   FLOWER IMAGE BELOW HEART
+========================================== */
+
+.date-flower-decoration {
+    position: relative;
+    width: min(94vw, 520px);
+    margin: 8px auto 0;
+
+    z-index: 5;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: visible;
+    opacity: 1;
+    visibility: visible;
+}
+
+.medium-down-flower {
+    display: block;
+
+    width: 100%;
+    height: auto;
+    max-height: 190px;
+
+    object-fit: contain;
+    object-position: center;
+
+    opacity: 1;
+    visibility: visible;
+
+    filter:
+        drop-shadow(
+            0 5px 8px rgba(140, 80, 70, 0.08)
+        );
+}
+
+
+/* ==========================================
+   CONTINUOUS GLOBAL FALLING PETALS
+========================================== */
+
+.global-petal-stage {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    z-index: 50;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 0.8s ease;
+}
+
+.global-petal-stage.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.global-falling-petal {
+    position: absolute;
+    top: -70px;
+
+    display: block;
+    height: auto;
+
+    object-fit: contain;
+    pointer-events: none;
+
+    filter:
+        drop-shadow(
+            0 2px 3px rgba(130, 80, 70, 0.08)
+        );
+}
+
+
+/* ==========================================
+   FLOWER BURST AFTER SCRATCHING
+========================================== */
+
+.heart-flower-burst {
+    position: absolute;
+
+    left: 50%;
+    top: 43%;
+
+    width: 1px;
+    height: 1px;
+
+    z-index: 10;
+    pointer-events: none;
+}
+
+.burst-flower {
+    position: absolute;
+
+    display: block;
+    width: var(--flower-size, 40px);
+    height: auto;
+
+    object-fit: contain;
+    opacity: 0;
+
+    will-change: transform, opacity;
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .date-reveal-section {
+        min-height: auto;
+
+        padding: 115px 10px 90px;
+    }
+
+    .date-heading {
+        margin-bottom: 12px;
+    }
+
+    .date-heading h2 {
+        font-size: 25px;
+        letter-spacing: 2.5px;
+    }
+
+    .heart-instruction {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+    .scratch-heart-wrap {
+        width: min(76vw, 275px);
+    }
+
+    .heart-date-content strong {
+        font-size: 43px;
+    }
+
+    .heart-date-month {
+        font-size: 13px;
+    }
+
+    .date-flower-decoration {
+        width: 96vw;
+        margin-top: 2px;
+    }
+
+    .medium-down-flower {
+        max-height: 145px;
+    }
+
+    .scratch-hint {
+        font-size: 11px;
+    }
+}
+
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 360px) {
+
+    .date-reveal-section {
+        padding-top: 100px;
+        padding-bottom: 90px;
+    }
+
+    .scratch-heart-wrap {
+        width: 225px;
+    }
+
+    .medium-down-flower {
+        max-height: 110px;
+    }
+}
+
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (min-width: 601px) and (max-width: 1024px) {
+
+    .date-reveal-section {
+        min-height: auto;
+        padding-top: 115px;
+        padding-bottom: 90px;
+    }
+
+    .scratch-heart-wrap {
+        width: 280px;
+    }
+
+    .date-flower-decoration {
+        width: 470px;
+    }
+}
+
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .date-heading.reveal-wipe.wipe-visible {
+        animation: none;
+        clip-path: inset(0 0 0 0);
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+}
